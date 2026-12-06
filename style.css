@@ -1,0 +1,37 @@
+/* bean/back — book palette: gray #e6e7e8, lime #d5fd00, black. Fonts match the book: Jost (Futura) + IBM Plex Mono. */
+@font-face { font-family: 'Jost'; font-weight: 500; src: url('fonts/jost-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Jost'; font-weight: 700; src: url('fonts/jost-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 600; src: url('fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2'); }
+
+:root { --gray: #e6e7e8; --lime: #d5fd00; --ink: #000; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body.hide-cursor, body.hide-cursor * { cursor: none !important; }
+
+#stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+canvas { width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); image-rendering: pixelated; display: block; }
+video { display: none; }
+
+#start { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; background: var(--gray); color: var(--ink); text-align: center; padding: 24px;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+#start h1 { font: 700 clamp(56px, 10vw, 140px)/1 Jost, 'Futura', sans-serif; margin: 0; letter-spacing: -0.02em; }
+#start p { margin: 0; font-size: 16px; color: #555; max-width: 560px; }
+#start .keys { font-size: 13px; color: #777; }
+#msg { font-size: 14px; color: #555; min-height: 1.4em; max-width: 560px; }
+#go, #done, #reset { font: 600 18px 'IBM Plex Mono', monospace; background: var(--lime); color: var(--ink);
+  border: 3px solid var(--ink); padding: 14px 28px; cursor: pointer; }
+#go:focus-visible, #done:focus-visible, #reset:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+#done { position: fixed; right: max(24px, calc((100vw - min(100vw, 177.78vh)) / 2 + 24px));
+  bottom: max(64px, calc((100vh - min(56.25vw, 100vh)) / 2 + 64px)); padding: 10px 20px; font-size: 16px; z-index: 5; }
+
+#panel { position: fixed; top: 12px; left: 12px; width: 300px; max-height: calc(100vh - 24px); overflow: auto; z-index: 10;
+  background: rgba(0, 0, 0, 0.88); color: var(--gray); font: 12px/1.4 'IBM Plex Mono', monospace; padding: 12px 14px; }
+#panel header { display: flex; justify-content: space-between; color: var(--lime); margin-bottom: 8px; }
+#panel header span { color: #888; }
+#live { white-space: pre; color: var(--lime); margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 8px; }
+#panel label { display: grid; grid-template-columns: 1fr 52px; gap: 2px 8px; margin: 6px 0; }
+#panel input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--lime); }
+#panel output { text-align: right; color: var(--lime); }
+#reset { font-size: 12px; padding: 6px 10px; border-width: 2px; margin-top: 6px; }
