@@ -18,6 +18,7 @@ Web version of the TouchDesigner prototype in *Design Beyond Mediums* (Siyu Yang
 
 ## Keys
 - `F` fullscreen · `space` end the round · `D` tuning panel
+- On a phone: portrait layout with a bottom bar — **done** · **tune** · **full** (full is hidden on iPhone, which has no page fullscreen)
 
 ## Tuning panel (D)
 Live readout of every face's values, plus sliders for each threshold, pixel size and timings.
@@ -27,4 +28,4 @@ Changes save in this browser. *reset to defaults* restores `config.js`.
 - `index.html`, `style.css` — page and look (book palette, Jost + IBM Plex Mono)
 - `main.js` — detection, state machine, beans, drawing
 - `config.js` — default thresholds and timings
-- `beans/` — the seven bean PNGs · `lib/` — MediaPipe · `models/` — face + segmentation models · `fonts/`
+- `beans/` — the seven bean PNGs · `lib/` — MediaPipe · `models/` — face + segmentation models · `fonts/` · `qr/` — QR codes to the live site

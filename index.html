@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
 <title>bean/back</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -14,13 +15,19 @@
   <p>Your face becomes pixels. Smile, wink, pout, frown, open your mouth or talk, and the screen answers with beans. Up to four people at once.</p>
   <button id="go">start camera + mic</button>
   <div id="msg">Camera and microphone stay in your browser. Nothing is uploaded.</div>
-  <div class="keys">F fullscreen · space end round · D tuning panel</div>
+  <div class="keys desk">F fullscreen · space end round · D tuning panel</div>
 </div>
 
 <button id="done" hidden>done ■</button>
 
+<nav id="nav">
+  <button id="navDone" disabled>done ■</button>
+  <button id="navTune">tune</button>
+  <button id="navFull">full</button>
+</nav>
+
 <aside id="panel" hidden>
-  <header><b>tuning</b><span>press D to hide</span></header>
+  <header><b>tuning</b><span class="desk">press D to hide</span><button id="panelClose" aria-label="close">×</button></header>
   <div id="live"></div>
   <div id="sliders"></div>
   <footer><button id="reset">reset to defaults</button></footer>

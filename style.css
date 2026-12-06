@@ -5,12 +5,14 @@
 @font-face { font-family: 'IBM Plex Mono'; font-weight: 600; src: url('fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2'); }
 
 :root { --gray: #e6e7e8; --lime: #d5fd00; --ink: #000; }
-html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+body { height: 100dvh; -webkit-tap-highlight-color: transparent; }
 body.hide-cursor, body.hide-cursor * { cursor: none !important; }
 
 #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
-canvas { width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); image-rendering: pixelated; display: block; }
-video { display: none; }
+canvas { width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); image-rendering: pixelated; display: block; }   /* main.js sets exact size */
+/* keep the camera playing on iOS: hidden but not display:none */
+video { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 #start { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 18px; background: var(--gray); color: var(--ink); text-align: center; padding: 24px;
@@ -35,3 +37,23 @@ video { display: none; }
 #panel input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--lime); }
 #panel output { text-align: right; color: var(--lime); }
 #reset { font-size: 12px; padding: 6px 10px; border-width: 2px; margin-top: 6px; }
+
+#panel header button { background: none; border: 0; color: var(--gray); font: 20px/1 'IBM Plex Mono', monospace; cursor: pointer; padding: 0 0 0 10px; }
+
+/* ---------- phones ---------- */
+#nav { display: none; }
+body.mobile .desk { display: none; }
+body.mobile #stage { bottom: calc(64px + env(safe-area-inset-bottom)); }
+body.mobile.running #nav { display: flex; }
+#nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: #000; }
+#nav button { flex: 1; height: 48px; font: 600 16px 'IBM Plex Mono', monospace; background: #1a1a1a; color: var(--gray);
+  border: 2px solid #333; }
+#nav #navDone { flex: 1.6; background: var(--lime); color: var(--ink); border-color: var(--lime); }
+#nav #navDone:disabled { background: #1a1a1a; color: #555; border-color: #333; }
+body.mobile #start p { font-size: 15px; }
+body.mobile #go { width: min(100%, 360px); }
+body.mobile #panel { top: auto; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom)); width: auto;
+  max-height: 55dvh; padding: 14px 16px; font-size: 13px; border-top: 2px solid var(--lime); background: #000; }
+body.mobile #live { font-size: 11px; overflow-x: auto; }
+body.mobile #panel input[type=range] { height: 28px; }
