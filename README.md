@@ -16,9 +16,14 @@ Web version of the TouchDesigner prototype in *Design Beyond Mediums* (Siyu Yang
 3. **End** — click **done**, press **space**, or everyone leaves for 5 s.
 4. **Summary** — total beans, beans per face, counts by expression. Locked for 10 s, then back to idle.
 
+## Two styles
+- **Technical** (default) — face brackets, labels, live meters, scrolling ticker.
+- **Immersive** — no text while playing: each face gets a soft glowing aura and a halo, coloured by its mood
+  (lime, pink for kiss, orange-red for angry, gray for blank). Switch with `S`, the ◐ button (bottom-left), or **immersive/technical** on a phone. The choice is remembered.
+
 ## Keys
-- `F` fullscreen · `space` end the round · `D` tuning panel
-- On a phone: portrait layout with a bottom bar — **done** · **tune** · **full** (full is hidden on iPhone, which has no page fullscreen)
+- `F` fullscreen · `space` end the round · `S` switch style · `D` tuning panel
+- On a phone: portrait layout with a bottom bar — **done** · **immersive/technical** · **tune** · **full** (full is hidden on iPhone, which has no page fullscreen)
 
 ## Tuning panel (D)
 Live readout of every face's values, plus sliders for each threshold, pixel size and timings.
@@ -28,4 +33,4 @@ Changes save in this browser. *reset to defaults* restores `config.js`.
 - `index.html`, `style.css` — page and look (book palette, Jost + IBM Plex Mono)
 - `main.js` — detection, state machine, beans, drawing
 - `config.js` — default thresholds and timings
-- `beans/` — the seven bean PNGs · `lib/` — MediaPipe · `models/` — face + segmentation models · `fonts/` · `qr/` — QR codes to the live site
+- `beans/` — the seven bean PNGs (kiss = pink, angry = orange-red; originals in `beans/_original/`) · `lib/` — MediaPipe · `models/` — face + segmentation models · `fonts/` · `qr/` — QR codes to the live site

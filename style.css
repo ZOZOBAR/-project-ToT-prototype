@@ -28,6 +28,15 @@ video { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; p
 #done { position: fixed; right: max(24px, calc((100vw - min(100vw, 177.78vh)) / 2 + 24px));
   bottom: max(64px, calc((100vh - min(56.25vw, 100vh)) / 2 + 64px)); padding: 10px 20px; font-size: 16px; z-index: 5; }
 
+/* style switch (desktop): bottom-left of the canvas, mirrors the done button */
+#modeBtn { display: none; position: fixed; z-index: 5; font: 600 14px 'IBM Plex Mono', monospace; padding: 8px 14px; cursor: pointer;
+  background: rgba(0, 0, 0, 0.75); color: var(--gray); border: 2px solid #333;
+  left: max(24px, calc((100vw - min(100vw, 177.78vh)) / 2 + 24px));
+  bottom: max(64px, calc((100vh - min(56.25vw, 100vh)) / 2 + 64px)); }
+body.running:not(.mobile) #modeBtn { display: block; }
+body.immersive #modeBtn { bottom: max(24px, calc((100vh - min(56.25vw, 100vh)) / 2 + 24px)); }
+body.immersive #done { bottom: max(24px, calc((100vh - min(56.25vw, 100vh)) / 2 + 24px)); }
+
 #panel { position: fixed; top: 12px; left: 12px; width: 300px; max-height: calc(100vh - 24px); overflow: auto; z-index: 10;
   background: rgba(0, 0, 0, 0.88); color: var(--gray); font: 12px/1.4 'IBM Plex Mono', monospace; padding: 12px 14px; }
 #panel header { display: flex; justify-content: space-between; color: var(--lime); margin-bottom: 8px; }
@@ -47,8 +56,9 @@ body.mobile #stage { bottom: calc(64px + env(safe-area-inset-bottom)); }
 body.mobile.running #nav { display: flex; }
 #nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
   background: #000; }
-#nav button { flex: 1; height: 48px; font: 600 16px 'IBM Plex Mono', monospace; background: #1a1a1a; color: var(--gray);
+#nav button { flex: 1; height: 48px; font: 600 15px 'IBM Plex Mono', monospace; background: #1a1a1a; color: var(--gray);
   border: 2px solid #333; }
+#nav #navMode { font-size: 13px; }
 #nav #navDone { flex: 1.6; background: var(--lime); color: var(--ink); border-color: var(--lime); }
 #nav #navDone:disabled { background: #1a1a1a; color: #555; border-color: #333; }
 body.mobile #start p { font-size: 15px; }

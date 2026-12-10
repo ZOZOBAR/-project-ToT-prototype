@@ -21,6 +21,9 @@ const TYPES = ['smile', 'surprise', 'wink', 'kiss', 'angry', 'blank', 'talk'];
 const FILES = { smile: '01_smile', surprise: '02_surprise', wink: '03_wink', kiss: '04_kiss', angry: '05_angry', blank: '06_blank', talk: '07_talk' };
 const TICK = 46;
 const C = { bg: '#e6e7e8', grid: '#dbdcdd', lime: '#d5fd00', gray: '#969798', ink: '#000' };
+// aura colour per mood (immersive style) — matches the bean colours
+const MOODC = { none: '#ffffff', smile: '#d5fd00', surprise: '#d5fd00', wink: '#d5fd00', talk: '#d5fd00', kiss: '#ff8fc8', angry: '#ff4a1c', blank: '#969798' };
+const rgba = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
 const SANS = "Jost, Futura, 'Avenir Next', sans-serif", MONO = "'IBM Plex Mono', ui-monospace, monospace";
 
 const $ = id => document.getElementById(id);
@@ -30,6 +33,17 @@ const img = {}; for (const k of TYPES) { img[k] = new Image(); img[k].src = `bea
 const small = document.createElement('canvas'); const sg = small.getContext('2d', { willReadFrequently: true });
 
 let cfg = loadConfig();
+// style: 'tech' = face brackets, labels, meters, ticker; 'immersive' = soft aura + halo, no text while playing
+let MODE = 'tech'; try { MODE = localStorage.getItem('beanback.style') || 'tech'; } catch (e) { /* ignore */ }
+const TECH = () => MODE === 'tech';
+const topH = () => (TECH() ? BAR : 0), tickH = () => (TECH() ? TICK : 0);
+function setMode(m) {
+  MODE = m; try { localStorage.setItem('beanback.style', m); } catch (e) { /* ignore */ }
+  const label = m === 'tech' ? 'immersive' : 'technical';
+  $('navMode').textContent = label; $('modeBtn').textContent = `${label} ◐`;
+  document.body.classList.toggle('immersive', m !== 'tech');
+}
+const toggleMode = () => setMode(TECH() ? 'immersive' : 'tech');
 let face, seg, analyser, abuf;
 
 // ---------- layout: portrait on phones, landscape elsewhere ----------
@@ -104,12 +118,16 @@ document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   if (e.key === 'f' || e.key === 'F') toggleFullscreen();
   else if (e.key === 'd' || e.key === 'D') togglePanel();
+  else if (e.key === 's' || e.key === 'S') toggleMode();
   else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); endRound(); }
 });
 doneBtn.addEventListener('click', endRound);
 $('navDone').addEventListener('click', endRound);
 $('navTune').addEventListener('click', togglePanel);
 $('navFull').addEventListener('click', toggleFullscreen);
+$('navMode').addEventListener('click', toggleMode);
+$('modeBtn').addEventListener('click', toggleMode);
+setMode(MODE);
 $('panelClose').addEventListener('click', () => { panel.hidden = true; });
 if (!canFullscreen) $('navFull').hidden = true;      // iPhone Safari has no page fullscreen
 let cursorTimer;
@@ -268,14 +286,14 @@ function update(dt) {
       if (n) spawn(t, n, 'blank', () => hx + R(-200, 200) * k3, () => -40, () => R(-20, 20), () => R(30, 60), () => R(60, 90), 9, 15);
     } else if (mood === 'talk') {
       S.talkt += dt; const k = Math.min(1, (S.vol - cfg.talkMin) / 0.06); const n = emit(t.acc, 'talk', 3 + 12 * k, dt);
-      if (n) spawn(t, n, 'talk', () => W + 60, () => R(BAR + 50, H - TICK - 50), () => -R(260, 420 + 500 * k) * k3, () => R(-10, 10), () => R(50, 70 + 70 * k), 6, 0);
+      if (n) spawn(t, n, 'talk', () => W + 60, () => R(topH() + 50, H - tickH() - 50), () => -R(260, 420 + 500 * k) * k3, () => R(-10, 10), () => R(50, 70 + 70 * k), 6, 0);
     }
     if (jaw < 0.2) t.popped = false;
   }
 
   for (const b of S.beans) {
     b.vy += b.grav * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.age += dt;
-    const fl = H - TICK - b.s * 0.6; if (b.y > fl && b.vy > 0) { b.y = fl; b.vy *= -0.35; b.vx *= 0.6; }
+    const fl = H - tickH() - b.s * 0.6; if (b.y > fl && b.vy > 0) { b.y = fl; b.vy *= -0.35; b.vx *= 0.6; }
   }
   S.beans = S.beans.filter(b => b.age < b.life && b.x > -W * 0.6 && b.x < W * 1.6 && b.y > -H);
   const live = S.phase === 'live';
@@ -322,7 +340,7 @@ function pixelMirror(cell) {
 function draw() {
   const cell = cellSize();
   g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
-  g.fillStyle = C.grid; for (let x = 0; x < W; x += cell) g.fillRect(x, 0, 1, H); for (let y = 0; y < H; y += cell) g.fillRect(0, y, W, 1);
+  if (TECH()) { g.fillStyle = C.grid; for (let x = 0; x < W; x += cell) g.fillRect(x, 0, 1, H); for (let y = 0; y < H; y += cell) g.fillRect(0, y, W, 1); }
   if (S.phase === 'live' && mask && video.videoWidth) pixelMirror(cell);
   for (const b of S.beans) {
     g.globalAlpha = Math.max(0, Math.min(1, b.life - b.age));
@@ -332,9 +350,23 @@ function draw() {
 }
 const mono = (s, w = 400) => { g.font = `${w} ${s}px ${MONO}`; };
 const pad = n => String(n).padStart(2, '0');
+function aura(t) {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const p of t.lm) { const [x, y] = toCanvas(p); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, fw = x1 - x0;
+  t.ar = (t.ar || 0) * 0.85 + Math.max(fw, y1 - y0) * 0.62 * 0.15;              // smoothed radius, less jitter
+  const r = t.ar * (1 + 0.035 * Math.sin(performance.now() / 650 + t.id)), col = MOODC[t.mood] || '#ffffff';
+  const gr = g.createRadialGradient(cx, cy, r * 0.8, cx, cy, r * 1.4);           // soft glow ring
+  gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(0.3, rgba(col, 0.55)); gr.addColorStop(1, rgba(col, 0));
+  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r * 1.4, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = col; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+  const hw = fw * 0.34;                                                          // halo above the head
+  g.lineWidth = 7; g.beginPath(); g.ellipse(cx, cy - r - hw * 0.35, hw, hw * 0.22, 0, 0, Math.PI * 2); g.stroke();
+}
 function ui() {
   const live = S.phase === 'live', present = S.tracks.filter(t => t.lm);
   g.textBaseline = 'middle'; g.textAlign = 'left';
+  if (!TECH()) { if (live) for (const t of present) aura(t); else bigText(); return; }
   // top bar: one row on laptops (brand · status · meters), two rows on phones (brand / status)
   g.fillStyle = C.ink; g.fillRect(0, 0, W, BAR);
   mono(PORTRAIT ? 22 : 17, 600); g.fillStyle = C.lime; g.fillText('bean/back    ● LIVE', 24, PORTRAIT ? 26 : BAR / 2);
@@ -361,8 +393,12 @@ function ui() {
     const lx = Math.max(4, Math.min(W - tw - 4, x0)), ly = Math.max(BAR + 4, y0 - 32);
     g.fillStyle = C.ink; g.fillRect(lx, ly, tw, 26); g.fillStyle = C.lime; g.fillText(lab, lx + 10, ly + 13);
   }
-  // big text for idle and summary (two lines on phones)
-  if (!live) {
+  if (!live) bigText();
+  tickerBar(present);
+}
+// big text for idle and summary (two lines on phones)
+function bigText() {
+  {
     g.textAlign = 'center'; g.fillStyle = C.ink;
     const big = S.phase === 'idle' ? ['smile', 'at me'] : ['you made', `${S.total} beans`];
     let y = H / 2 - (PORTRAIT ? 150 : 60);
@@ -387,7 +423,8 @@ function ui() {
     }
     g.textAlign = 'left';
   }
-  // ticker
+}
+function tickerBar(present) {
   g.fillStyle = C.lime; g.fillRect(0, H - TICK, W, TICK); mono(20, 600); g.fillStyle = C.ink;
   const unit = '   ·   ' + ticker(present), uw = g.measureText(unit).width, off = (performance.now() * 0.12) % uw;
   for (let x = -off; x < W; x += uw) g.fillText(unit, x, H - TICK / 2);
