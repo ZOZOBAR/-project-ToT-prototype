@@ -358,12 +358,14 @@ function aura(t) {
   t.ar = (t.ar || 0) * 0.85 + Math.max(fw, y1 - y0) * 0.62 * 0.15;              // smoothed radius, less jitter
   // voice makes the aura pulse: louder = bigger, brighter, thicker (k 0..1 above the room's noise floor)
   const k = Math.min(1, Math.max(0, ((S.env || 0) - Math.max(cfg.talkMin, S.floor * 1.5)) / 0.06));
-  const r = t.ar * (1 + 0.035 * Math.sin(performance.now() / 650 + t.id) + 0.16 * k), col = MOODC[t.mood] || '#ffffff';
-  const reach = 1.4 + 0.5 * k;
-  const gr = g.createRadialGradient(cx, cy, r * 0.8, cx, cy, r * reach);         // soft glow ring
-  gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(0.3, rgba(col, 0.55 + 0.4 * k)); gr.addColorStop(1, rgba(col, 0));
-  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r * reach, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = col; g.lineWidth = 4 + 10 * k; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+  const r = t.ar * (1 + 0.025 * Math.sin(performance.now() / 650 + t.id) + 0.1 * k), col = MOODC[t.mood] || '#ffffff';
+  const inner = r * 0.94, outer = r * (1.16 + 0.14 * k);                        // a tight glow just around the ring
+  const gr = g.createRadialGradient(cx, cy, inner, cx, cy, outer);
+  gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(0.25, rgba(col, 0.32 + 0.3 * k)); gr.addColorStop(1, rgba(col, 0));
+  g.save();
+  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, outer, 0, Math.PI * 2); g.arc(cx, cy, inner, 0, Math.PI * 2, true); g.fill();
+  g.strokeStyle = col; g.lineWidth = 3 + 6 * k; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+  g.restore();                                                                   // keep lineWidth from leaking into the meters
 }
 function ui() {
   const live = S.phase === 'live', present = S.tracks.filter(t => t.lm);
@@ -379,7 +381,7 @@ function ui() {
     const m = [(f('mouthSmileLeft') + f('mouthSmileRight')) / 2, f('jawOpen'), Math.max(f('eyeBlinkLeft'), f('eyeBlinkRight')), (f('browDownLeft') + f('browDownRight')) / 2];
     ['smile', 'jaw', 'blink', 'brow'].forEach((n, i) => {
       const x = 768 + i * 128; mono(12); g.fillStyle = C.gray; g.fillText(n, x, BAR / 2);
-      g.strokeStyle = C.gray; g.strokeRect(x + 48.5, 15.5, 60, 12); g.fillStyle = C.lime; g.fillRect(x + 51, 18, 56 * Math.min(1, m[i]), 8);
+      g.lineWidth = 1; g.strokeStyle = C.gray; g.strokeRect(x + 48.5, 15.5, 60, 12); g.fillStyle = C.lime; g.fillRect(x + 51, 18, 56 * Math.min(1, m[i]), 8);
     });
   }
   // a bracket and label on every face
