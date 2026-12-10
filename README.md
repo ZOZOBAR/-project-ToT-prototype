@@ -18,7 +18,7 @@ Web version of the TouchDesigner prototype in *Design Beyond Mediums* (Siyu Yang
 
 ## Two styles
 - **Technical** (default) — face brackets, labels, live meters, scrolling ticker.
-- **Immersive** — no text while playing: each face gets a soft glowing aura and a halo, coloured by its mood
+- **Immersive** — no text while playing: each face gets a soft glowing aura, coloured by its mood and pulsing with the voice (louder = bigger, brighter ring)
   (lime, pink for kiss, orange-red for angry, gray for blank). Switch with `S`, the ◐ button (bottom-left), or **immersive/technical** on a phone. The choice is remembered.
 
 ## Keys

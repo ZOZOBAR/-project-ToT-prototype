@@ -230,6 +230,7 @@ function update(dt) {
     analyser.getFloatTimeDomainData(abuf); let s = 0; for (const v of abuf) s += v * v;
     const rms = Math.sqrt(s / abuf.length);
     S.vol = S.vol * 0.8 + rms * 0.2;
+    S.env = Math.max(rms, (S.env || 0) * 0.82);        // fast attack, quick release: drives the aura pulse
     S.floor = Math.min(S.floor * 1.0005 + 0.00001, Math.max(S.vol, 0.002));
   }
   const talking = S.vol > Math.max(cfg.talkMin, S.floor * cfg.talkFloorX);
@@ -353,15 +354,16 @@ const pad = n => String(n).padStart(2, '0');
 function aura(t) {
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   for (const p of t.lm) { const [x, y] = toCanvas(p); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, fw = x1 - x0;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, fw = x1 - x0;   // fw: face width
   t.ar = (t.ar || 0) * 0.85 + Math.max(fw, y1 - y0) * 0.62 * 0.15;              // smoothed radius, less jitter
-  const r = t.ar * (1 + 0.035 * Math.sin(performance.now() / 650 + t.id)), col = MOODC[t.mood] || '#ffffff';
-  const gr = g.createRadialGradient(cx, cy, r * 0.8, cx, cy, r * 1.4);           // soft glow ring
-  gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(0.3, rgba(col, 0.55)); gr.addColorStop(1, rgba(col, 0));
-  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r * 1.4, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = col; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
-  const hw = fw * 0.34;                                                          // halo above the head
-  g.lineWidth = 7; g.beginPath(); g.ellipse(cx, cy - r - hw * 0.35, hw, hw * 0.22, 0, 0, Math.PI * 2); g.stroke();
+  // voice makes the aura pulse: louder = bigger, brighter, thicker (k 0..1 above the room's noise floor)
+  const k = Math.min(1, Math.max(0, ((S.env || 0) - Math.max(cfg.talkMin, S.floor * 1.5)) / 0.06));
+  const r = t.ar * (1 + 0.035 * Math.sin(performance.now() / 650 + t.id) + 0.16 * k), col = MOODC[t.mood] || '#ffffff';
+  const reach = 1.4 + 0.5 * k;
+  const gr = g.createRadialGradient(cx, cy, r * 0.8, cx, cy, r * reach);         // soft glow ring
+  gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(0.3, rgba(col, 0.55 + 0.4 * k)); gr.addColorStop(1, rgba(col, 0));
+  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r * reach, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = col; g.lineWidth = 4 + 10 * k; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
 }
 function ui() {
   const live = S.phase === 'live', present = S.tracks.filter(t => t.lm);
