@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Beyond Mediums</title><meta name="author" content="Siyu Yang">
+<style>body{max-width:720px;margin:40px auto;padding:0 20px;font:18px/1.7 Georgia,serif;color:#111}img{max-width:100%}figure{margin:32px 0}figcaption{font:14px/1.5 sans-serif;color:#666;text-align:center}h1{font:700 42px/1.1 sans-serif}h2{font:400 22px/1.4 sans-serif;color:#555}h3{font:700 26px/1.3 sans-serif;margin-top:40px}</style>
+</head><body><article>
+<h1>Design Beyond Mediums</h1>
+<h2>A semester of making one idea live on paper, on screen, and in space</h2>
+<p><em>Siyu Yang · Senior Graphic Design: Collaboration (CFA AR 483), Boston University · Fall 2026</em></p>
+<figure><img src="img/01_bound_book.jpg" alt="The finished book: 68 pages, 14 × 10 inches, printed and screw-post bound by hand."><figcaption>The finished book: 68 pages, 14 × 10 inches, printed and screw-post bound by hand.</figcaption></figure>
+<p>This semester I kept asking one question: <strong>what happens to a design when it moves from one medium to another?</strong></p>
+<p>I started in environmental art design, moved into graphic design, and lately I spend more and more time with code, interfaces and interaction. So I didn't want my thesis book to be a normal portfolio. I wanted it to test the idea itself: one system, carried across print, screen and space.</p>
+<p>The result has three parts: a printed book, a small interactive piece called <strong>bean/back</strong>, and a website that holds everything together.</p>
+<hr>
+<h3>1. Building a system first</h3>
+<figure><img src="img/02_cover_page.jpg" alt="The title page. Gray, lime and black, and a lot of empty space."><figcaption>The title page. Gray, lime and black, and a lot of empty space.</figcaption></figure>
+<p>Before I designed any page, I designed the rules: three colors (a light gray, a bright lime and black), a 12-column grid, two typefaces, and small pixel squares that show up everywhere.</p>
+<p>The book holds my Thoughts on Thesis essay, a design Lexicon from A to Z, all my weekly research posts, previous work, three future project ideas, and a bibliography.</p>
+<figure><img src="img/03_lexicon_A.jpg" alt="&quot;A is for Artificial Intelligence&quot;, one of 26 Lexicon pages."><figcaption>"A is for Artificial Intelligence", one of 26 Lexicon pages.</figcaption></figure>
+<p>The Lexicon was my favorite part. Every letter has its own visual idea, but every letter uses the same colors and grid. It became a small test of the whole project: how far can a page change and still feel like part of the same system?</p>
+<hr>
+<h3>2. Printing it by hand</h3>
+<p>I printed, trimmed, punched and bound both copies myself. It took two long days in the studio, and most of what I learned came from mistakes.</p>
+<figure><img src="img/04_first_print.jpg" alt="The first sheet out of the printer, after a morning of fixing paper sizes."><figcaption>The first sheet out of the printer, after a morning of fixing paper sizes.</figcaption></figure>
+<p>A few lessons I'll keep:</p>
+<ul>
+<li><strong>Keep the colors in RGB.</strong> My first export converted everything to CMYK, and the lime turned dull. Exporting with no color conversion kept it bright.</li>
+<li><strong>Tell the printer exactly what paper it has.</strong> My pages were 14 × 10 inches on 12 × 17 paper. The printer kept asking for A4 until the paper size, orientation and tray settings all matched.</li>
+<li><strong>Cut on the crop marks, not on the color.</strong> The background color runs past the edge on purpose (that's the bleed). When I trimmed along the color instead of the crop marks, white strips appeared.</li>
+<li><strong>Mark the holes in the file.</strong> I put three small circles on every page, 0.75 inches from the spine, so I could punch each sheet with a single-hole punch. An early test with a 3-hole punch put the holes too close to the edge, and they tore.</li>
+</ul>
+<figure><img src="img/05_hole_targets.jpg" alt="The small circles near the spine are punch targets, printed on every page."><figcaption>The small circles near the spine are punch targets, printed on every page.</figcaption></figure>
+<p>I ran out of my main paper halfway through the second copy, so the last 20 pages are on a thinner stock. The edges aren't perfectly even. I'm okay with that. It's a handmade first edition, and the screw posts mean I can open it and add pages later.</p>
+<hr>
+<h3>3. Where the idea came from</h3>
+<p>Two earlier projects from this class led straight to the thesis.</p>
+<figure><img src="img/06_impact_empathy.jpg" alt="Impact &amp; Empathy: visitors &quot;debug&quot; a projected canvas with their hands."><figcaption>Impact &amp; Empathy: visitors "debug" a projected canvas with their hands.</figcaption></figure>
+<p><strong>Impact &amp; Empathy</strong> was a group installation. A camera tracks your hands and paints your gestures onto a projected canvas in real time. I worked on the TouchDesigner tracking. The piece is only complete once someone steps in front of it.</p>
+<figure><img src="img/07_sight_of_sound.jpg" alt="The Sight of Sound: audio-reactive ASCII, later printed as a Riso zine."><figcaption>The Sight of Sound: audio-reactive ASCII, later printed as a Riso zine.</figcaption></figure>
+<p><strong>The Sight of Sound</strong> turned live audio into ASCII images, then moved those images back onto paper as a red and blue Riso zine.</p>
+<p>Both projects are about the same thing: <strong>the work responds to people.</strong> That became the starting point for bean/back.</p>
+<hr>
+<h3>4. bean/back: a face machine</h3>
+<figure><img src="img/08_beanback_book_page.jpg" alt="bean/back in the book."><figcaption>bean/back in the book.</figcaption></figure>
+<p>bean/back is the digital companion to the book. You stand in front of a camera and the screen turns you into a pixel portrait. When you smile, beans pour out. Wink, frown, look surprised or start talking, and different beans appear.</p>
+<figure><img src="img/09_beanback_talk.jpg" alt="Talking makes speech-bubble beans, and the glow around the face pulses with your voice."><figcaption>Talking makes speech-bubble beans, and the glow around the face pulses with your voice.</figcaption></figure>
+<p>Under the hood, Google's MediaPipe reads the face as a set of numbers between 0 and 1: how much you smile, how open your jaw is, how much your brows go down. The AI only reports what it sees. <strong>I decide what it means</strong>: the thresholds, the order of priority, how long an expression has to hold before a bean appears. That split, <em>AI perceives, design decides</em>, is the most important thing I learned this semester.</p>
+<p>It started as a TouchDesigner prototype, then I rebuilt it for the web so it runs in any browser, including on a phone.</p>
+<figure><img src="img/10_beanback_angry.jpg" alt="Angry beans are orange-red. Only the strongest emotions get their own color."><figcaption>Angry beans are orange-red. Only the strongest emotions get their own color.</figcaption></figure>
+<p>After the class critique, people said the scrolling data and face brackets felt too technical for an immersive piece, but I liked that look. So instead of removing it, I added a switch: a <strong>technical</strong> style with live data, and an <strong>immersive</strong> style with only a soft glow around your face. I also gave angry beans an orange-red color and kiss beans a pink one. Every other bean stays lime.</p>
+<figure><img src="img/11_bean_colors.jpg" alt="The seven beans: smile, surprise, wink, kiss, angry, blank, talk."><figcaption>The seven beans: smile, surprise, wink, kiss, angry, blank, talk.</figcaption></figure>
+<hr>
+<h3>5. A gallery you fly through</h3>
+<figure><img src="img/12_gallery_cover.jpg" alt="The opening of the portfolio site."><figcaption>The opening of the portfolio site.</figcaption></figure>
+<p>For the final presentation I built a small 3D website with Three.js. You scroll, or press the arrow keys, and fly forward through the semester. Each project floats at a different depth, with the book's pages as images.</p>
+<figure><img src="img/13_gallery_project.jpg" alt="Project 03 in the gallery, with a live link and QR code to bean/back."><figcaption>Project 03 in the gallery, with a live link and QR code to bean/back.</figcaption></figure>
+<p>It uses the same gray, lime and black as the book. The same system now lives on paper, on a phone and in 3D space, which is the point of the whole project.</p>
+<hr>
+<h3>What's next</h3>
+<p>Making all three parts showed me that a system is more than a set of styles. It's a set of decisions that survive a change of medium. Next semester I want to push that further: more physical interaction, more work where people are part of the design, and better tools for testing it with real users.</p>
+<p><em>Thanks to Professor James Grady and TA Margarita Gomez-Puche for their feedback all semester.</em></p>
+<p><strong>Try bean/back:</strong> <a href="https://tot-flame.vercel.app">https://tot-flame.vercel.app</a></p>
+</article></body></html>
